@@ -1867,7 +1867,7 @@ manifest={'build':'W303','app_version':args.app_version,'sfo_neo':args.neo,'titl
 # Reference directory naming differs in older evidence; the canonical increment11
 # fixture output is the same console32-bare contract used by the Linux runner.
 manifest['expected_result']='reports/increment25-windows-reference/text-result.txt'
-manifest['program']='C:\\windows\\explorer.exe /desktop=shell,1280x720'
+manifest['program']='C:\\windows\\explorer.exe /desktop=shell,1920x1080'
 manifest['licenses']={'folder':'wine-prefix/drive_c/orbis/licenses','files':manifest_licenses,'source_commit':head,'source_dirty':dirty}
 manifest['build_identity']={'files_with_build_paths':len(identity_hits),'allowed':args.allow_build_paths,'sample':identity_hits[:20]}
 manifest['runs_until_closed']=True

@@ -33,12 +33,12 @@ def main():
     destination.mkdir()
     with Image.open(source) as photo:
         photo = photo.convert('RGB').crop((0, 316, 6016, 3700))
-        photo.resize((1280, 720), Image.Resampling.BICUBIC).save(destination / 'orbis-hills.bmp')
+        photo.resize((1920, 1080), Image.Resampling.BICUBIC).save(destination / 'orbis-hills.bmp')
     write_json(destination / 'manifest.json', {'wallpaper': {
         'path': 'orbis-hills.bmp', 'sha256': sha(destination / 'orbis-hills.bmp'),
-        'width': 1280, 'height': 720, 'source': assets['wallpaper'],
+        'width': 1920, 'height': 1080, 'source': assets['wallpaper'],
         'license': 'CC0 / public domain (goodfreephotos.com)',
-        'conversion': 'Pillow RGB, centre crop 6016x3384 at 0,316, bicubic 1280x720, BMP'}})
+        'conversion': 'Pillow RGB, centre crop 6016x3384 at 0,316, bicubic 1920x1080, BMP'}})
 
 
 if __name__ == '__main__':

@@ -1691,11 +1691,11 @@ int main(void)
     /* W038: the program comes from /data/orbisdesk/launch.txt when present: the first line
      * is the Windows path of the EXE, each further non-empty line one argument. A title
      * cannot start a second process, so this is how another program is chosen without
-     * rebuilding. Without the file it is the explorer desktop at the 1280x720 output size,
+     * rebuilding. Without the file it is the explorer desktop at the 1920x1080 output size,
      * with controller input (native/hw_pad.c); explorer runs until the app closes. */
     enum {MAX_LAUNCH_ARGS=16};  /* W265 (W263: PoP, Worms 3D): was 6, as the switch's */
     static char exe_arg[300],wine_args[MAX_LAUNCH_ARGS][300];
-    char *args[30+MAX_LAUNCH_ARGS+MAX_SWITCH_ENV+HW_GPU_ENV_MAX]={"wine-" HW_BUILD,"--prepared-prefix",exe_arg,"--env=WINE_PS5_DESKTOP=1280x720"};
+    char *args[30+MAX_LAUNCH_ARGS+MAX_SWITCH_ENV+HW_GPU_ENV_MAX]={"wine-" HW_BUILD,"--prepared-prefix",exe_arg,"--env=WINE_PS5_DESKTOP=1920x1080"};
     int argc=4;
     snprintf(exe_arg,sizeof(exe_arg),"--wine-exe=" HW_EXE);
     /* W043: a program started from the desktop (HW_NEXT) comes first, once */
@@ -1734,8 +1734,8 @@ int main(void)
         note(HW_BUILD " launch_file lines=%d\n",lines);
         for(int i=0;i<context_envs;i++) args[argc++]=context_env[i];  /* W262 */
     } else {
-        static char desktop[]="--wine-arg=/desktop=shell,1280x720";
-        static char bigpicture[]="--wine-arg=/desktop=bigpicture,1280x720";
+        static char desktop[]="--wine-arg=/desktop=shell,1920x1080";
+        static char bigpicture[]="--wine-arg=/desktop=bigpicture,1920x1080";
         bigpicture_boot=startup_bigpicture();
         args[argc++]=bigpicture_boot?bigpicture:desktop;
     }

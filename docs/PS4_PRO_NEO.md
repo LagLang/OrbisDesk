@@ -48,11 +48,11 @@ The bit alone puts a Pro in Neo mode: GPU clock 911 MHz instead of 800 MHz, and 
 
 ### Display
 
-In Neo mode the output was 1920x1080, and `sceVideoOutSubmitFlip` of a 1280x720 buffer failed with `0x8029001C` in every pixel format tried (`A8R8G8B8_SRGB`, `A8B8G8R8_SRGB`, `A2R10G10B10`). The same formats at 1920x1080 flipped. In base mode the console scales a 720p buffer itself; in Neo mode it does not. So in Neo mode the sink registers two 1920x1080 linear buffers and blits (`vkCmdBlitImage`, linear filter) the finished 720p frame, cursor and overlay included, into the one it flips.
+In Neo mode the output was 1920x1080, and `sceVideoOutSubmitFlip` of a 1280x720 buffer failed with `0x8029001C` in every pixel format tried (`A8R8G8B8_SRGB`, `A8B8G8R8_SRGB`, `A2R10G10B10`). The same formats at 1920x1080 flipped. In the builds tested then, base mode scaled a 720p buffer itself; Neo mode did not. The sink therefore registered two 1920x1080 linear buffers in Neo mode and blitted the finished 720p frame into the one it flipped. The current source configures a 1920x1080 Wine desktop and output buffer in base mode too; base-PS4 acceptance and performance remain unverified.
 
 RADV builds its blit shaders on the first blit. Built on the sink's presenting thread, its compiler overflowed that thread's small stack (SIGSEGV in `nir_opt_varyings`, 06.54), so one blit is done when the buffers are created, on the thread that builds the sink's other pipelines (`PWSINK neo scanout_warm rc=0`).
 
-Known limit: if the GPU path fails (`PWSINK gpu_draw_failed: CPU copy from now on`), the CPU copy draws only into the 720p buffers, so in Neo mode the screen freezes on its last frame. That happened after the hang below.
+Known limit in those tested builds: if the GPU path failed (`PWSINK gpu_draw_failed: CPU copy from now on`), the CPU copy drew only into the 720p buffers, so in Neo mode the screen froze on its last frame. That happened after the hang below.
 
 ### The GPU hang (fixed)
 

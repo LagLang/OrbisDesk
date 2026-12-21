@@ -48,11 +48,11 @@ El bit solo pone a una Pro en modo Neo: reloj de GPU de 911 MHz en vez de 800 MH
 
 ### Imagen
 
-En modo Neo la salida era de 1920x1080, y `sceVideoOutSubmitFlip` de un buffer de 1280x720 falló con `0x8029001C` en todos los formatos probados (`A8R8G8B8_SRGB`, `A8B8G8R8_SRGB`, `A2R10G10B10`). Los mismos formatos a 1920x1080 sí se mostraron. En modo base la consola escala sola un buffer de 720p; en modo Neo no. Por eso, en modo Neo, el sink registra dos buffers lineales de 1920x1080 y copia escalando (`vkCmdBlitImage`, filtro lineal) el cuadro de 720p terminado, con el cursor y el overlay incluidos, al buffer que muestra.
+En modo Neo la salida era de 1920x1080, y `sceVideoOutSubmitFlip` de un buffer de 1280x720 falló con `0x8029001C` en todos los formatos probados (`A8R8G8B8_SRGB`, `A8B8G8R8_SRGB`, `A2R10G10B10`). Los mismos formatos a 1920x1080 sí se mostraron. En los builds probados entonces, en modo base la consola escalaba un buffer de 720p; en modo Neo no. Por eso, en modo Neo, el sink registraba dos buffers lineales de 1920x1080 y copiaba escalando el cuadro de 720p terminado al buffer que mostraba. El código actual también configura un escritorio Wine y un buffer de salida de 1920x1080 en modo base; aún no se verificaron su aceptación ni su rendimiento en una PS4 base.
 
 RADV arma sus shaders de copia en la primera copia. Armados en el hilo del sink que presenta los cuadros, su compilador desbordó el stack chico de ese hilo (SIGSEGV en `nir_opt_varyings`, 06.54), así que se hace una copia al crear los buffers, en el hilo que arma los otros pipelines del sink (`PWSINK neo scanout_warm rc=0`).
 
-Límite conocido: si falla el camino por GPU (`PWSINK gpu_draw_failed: CPU copy from now on`), la copia por CPU dibuja solo en los buffers de 720p, así que en modo Neo la pantalla queda congelada en su último cuadro. Eso pasó después del cuelgue de abajo.
+Límite conocido en esos builds: si fallaba el camino por GPU (`PWSINK gpu_draw_failed: CPU copy from now on`), la copia por CPU dibujaba solo en los buffers de 720p, así que en modo Neo la pantalla quedaba congelada en su último cuadro. Eso pasó después del cuelgue de abajo.
 
 ### El cuelgue de la GPU (arreglado)
 

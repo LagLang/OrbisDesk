@@ -7,14 +7,14 @@ default rolling-hills one, generated here with fixed seeds, so nothing is downlo
   orbis-aurora.bmp  night: stars and green aurora curtains over dark hills and a still lake
   orbis-meadow.bmp  morning: pale sky, soft haze, rolling green and gold fields
 
-Output: out/wallpaper-set/<name>.bmp (1280x720, 24-bit bottom-up BMP, as ps5drv's wallpaper layer
+Output: out/wallpaper-set/<name>.bmp (1920x1080, 24-bit bottom-up BMP, as ps5drv's wallpaper layer
 and user32's LoadImage read them) and out/wallpaper-set/manifest.json with each file's sha256.
 Intended home: tools/make-wallpaper-set.py (the repository root is its parent's parent).
 Pure Python; about a minute for the three on a desktop CPU."""
 import hashlib,json,math,pathlib,random,struct,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 if len(sys.argv)>1:ROOT=pathlib.Path(sys.argv[1]).resolve()
-WIDTH,HEIGHT=1280,720
+WIDTH,HEIGHT=1920,1080
 OUT=ROOT/'out/wallpaper-set'
 
 def mix(a,b,t):

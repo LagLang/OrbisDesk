@@ -3,12 +3,12 @@
 """Draw the hardware desktop wallpaper: a sky with soft clouds over rolling green hills.
 
 W044. The picture is generated here, deterministically (fixed seed), so the package
-carries no third-party artwork. Output: out/wallpaper/orbis-hills.bmp, 1280x720,
+carries no third-party artwork. Output: out/wallpaper/orbis-hills.bmp, 1920x1080,
 24-bit bottom-up BMP, which Wine's desktop loads with LoadImage(LR_LOADFROMFILE).
 """
 import hashlib,json,math,pathlib,random,struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-WIDTH,HEIGHT=1280,720
+WIDTH,HEIGHT=1920,1080
 out=ROOT/'out/wallpaper';out.mkdir(parents=True,exist_ok=True)
 rng=random.Random(44)
 def mix(a,b,t):return tuple(a[i]+(b[i]-a[i])*t for i in range(3))

@@ -2,7 +2,7 @@
 
 [English](SCALING.md) | [Español](SCALING-es.md)
 
-OrbisDesk always shows a 1280x720 picture: VideoOut's two buffers are that size ([pw_wine_sink_ps4.c](../platform/ps4/pw_wine_sink_ps4.c)), and the console scales it to the TV. Until now the compositor took every desktop pixel from the nearest source pixel ([screen.frag](../native/hw_sink_gpu/screen.frag)). A game at 1024x768 or 1366x768 was shrunk to 720p by dropping rows and columns, and a game at 960x540 was enlarged in blocks. The overlay's **SCALING** entry (`ESCALADO` in Spanish, GRAPHICS section, after STRETCH) chooses, per program, how a Vulkan program's picture is scaled instead.
+The source configures OrbisDesk's VideoOut buffers, compositor and Wine desktop to 1920x1080 ([pw_wine_sink_ps4.c](../platform/ps4/pw_wine_sink_ps4.c), `WINE_PS5_DESKTOP` in [wine_hardware.c](../native/wine_hardware.c)). The desktop and games can render at native 1080p, subject to each game's own settings and performance. The overlay's **SCALING** entry (`ESCALADO` in Spanish, GRAPHICS section, after STRETCH) chooses, per program, how a Vulkan program's picture is scaled.
 
 | Value | Word in `overlay.ini` | What it does |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ The choice is saved as `scaler.<exe>=<word>` in `C:\orbis\overlay.ini` and appli
 
 ## RESOLUTION
 
-GRAPHICS > RESOLUTION, per program, picks the display mode the game starts at: 960X540, the desktop's in the middle (shown with its size, as `1280X720`; no line, the mode is left as it is; the default) or 1920X1080. It is saved as `resolution.<exe>=960x540|1920x1080` in `C:\orbis\overlay.ini` and read by kernelbase when the program next starts as a guest (`ps4_guest_set_resolution`, tools/build-guest-hw.py): after W248 notes the desktop's mode, it sets the chosen one (`PWSINK mode resolution guest=<exe> 1280x720 -> <w>x<h> result=<r>`), and W248 sets the desktop's back when the guest ends. The full-screen window at that mode is shown over the whole output (W248, W265), so 960X540 is enlarged and 1920X1080 reduced, with SCALING's filter.
+GRAPHICS > RESOLUTION, per program, picks the display mode the game starts at: 960X540, the desktop's mode in the middle (shown as `1920X1080`; no line means leave it unchanged) or 1920X1080. It is saved as `resolution.<exe>=960x540|1920x1080` in `C:\orbis\overlay.ini` and read by kernelbase when the program next starts as a guest (`ps4_guest_set_resolution`, tools/build-guest-hw.py): after W248 notes the desktop's mode, it sets the chosen one (`PWSINK mode resolution guest=<exe> 1920x1080 -> <w>x<h> result=<r>`), and W248 sets the desktop's back when the guest ends. The full-screen window at that mode is shown over the 1920x1080 output; 960X540 is enlarged and 1920X1080 is 1:1, with SCALING's filter.
 
 - A game that sets a mode of its own afterwards (its own resolution option) still does: the game's choice wins.
 - Only guests (the desktop, Big Picture and tile launches in the shared worlds, 32 and 64 bit). Separate and exclusive processes are not covered yet.
@@ -26,7 +26,7 @@ GRAPHICS > RESOLUTION, per program, picks the display mode the game starts at: 9
 
 
 - **Only to image layers:** a Vulkan program's presented image, read where Mesa's headless WSI left it. DXVK, vkd3d and Vulkan games are image layers, as are wined3d's Vulkan and Zink paths. GDI windows, the desktop, the pointer, the title overlay and the Steam page keep the nearest pixel.
-- **All scales.** On a pixel centre (a picture shown 1:1) FSR returns the pixel itself and FSR+ only sharpens. FSR is designed for enlarging; for a small reduction (1366x768 to 1280x720) it acts like a smoothing filter.
+- **All scales.** On a pixel centre (a picture shown 1:1) FSR returns the pixel itself and FSR+ only sharpens. FSR is designed for enlarging; for a small reduction (2560x1440 to 1920x1080) it acts like a smoothing filter.
 - **Frame generation:** the generated frame is a stack with the game's image replaced, so it is scaled the same way.
 - **MangoHud** draws inside the game's image, so its text is scaled with it.
 
@@ -66,9 +66,10 @@ This is host reference behaviour of the shader only. It says nothing about the P
 
 ## Not known yet (needs the console)
 
+- Whether a base PS4 accepts and presents the 1920x1080 VideoOut buffers and native Wine desktop, and the resulting frame rate and memory cost. These resolution changes have not been tested on physical hardware.
 - Whether ACO compiles the FILTERS build without FLAT on the PS4 (`PWSINK gpu_filters` line).
-- The cost per frame. The filter runs once per output pixel of the game's rectangle: at most 1280x720 pixels, 12 reads each for FSR. The compositor's draw time is in the sink's timing lines.
-- How it looks. The suggestion to test: a game at 960x540 or 1280x720 with each value, and one at 1024x768.
+- The cost per frame. The filter runs once per output pixel of the game's rectangle: at most 1920x1080 pixels, 12 reads each for FSR. The compositor's draw time is in the sink's timing lines.
+- How it looks. The suggestion to test: games at 960x540, 1280x720 and 1920x1080 with each value, and one at 1024x768.
 
 ## Next steps
 

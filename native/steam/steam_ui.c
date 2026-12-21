@@ -336,7 +336,7 @@ static void frame_published(const char *summary)
 int steam_ui_open(steam_ui_note log)
 {
   note = log;
-  want_w = 1280, want_h = 720;  /* the sink's output (pw_wine_sink_ps4.c OUT_WIDTH x OUT_HEIGHT) */
+  want_w = 1920, want_h = 1080;  /* native desktop and sink output */
   load_fonts();
   fresh = 1;  /* what is down now (the X that opened it) counts as held, not as a press */
   hidden = 0;

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: LGPL-2.1-or-later */
 /* Presentation sink of the in-process Wine user driver (win32u ps5drv.c).
- * Each composed desktop frame is scaled into one of two 1280x720 linear
+ * Each composed desktop frame is scaled into one of two 1920x1080 linear
  * sceVideoOut buffers and flipped. Each frame whose content changed is also written to
  * /data/frames as a BMP file (up to 24) and frame hashes are logged, so a run leaves
  * evidence that can be compared outside the emulator. There is no input
@@ -33,7 +33,7 @@
 #if defined(PW_SINK_GPU) && defined(PW_SINK_ASYNC) && defined(PW_SINK_EXTERNAL_INPUT)
 #define PW_FG_DISPLAY 1
 #endif
-enum {OUT_WIDTH=1280,OUT_HEIGHT=720,OUT_BUFFERS=2,MAX_DUMPS=PW_SINK_MAX_DUMPS};
+enum {OUT_WIDTH=1920,OUT_HEIGHT=1080,OUT_BUFFERS=2,MAX_DUMPS=PW_SINK_MAX_DUMPS};
 /* alpha-1 (pw_trace.h): without traces no BMP dumps (each a synchronous multi-MB write, and the CPU path hashed
  * every frame while dumps were left), no periodic frame lines, no show() timing. The first 8 frame_presented
  * lines stay: they are the run's "presented" evidence (tools/fetch-hardware.py). */

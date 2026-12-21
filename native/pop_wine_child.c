@@ -765,7 +765,7 @@ __attribute__((visibility("default"))) int pop_wine_child_run(int server_fd, con
     else if(pw_wine_fs_drive_mounts(prefix)) rc = 90;
     else if(setenv("WINESERVERSOCKET", fd_text, 1) || setenv("WINE_PS4_EXTERNAL_PREFIX", "1", 1) ||
             setenv("WINEARCH", "wow64", 1) ||
-            setenv("WINE_PS5_DESKTOP", "1280x720", 1) ||
+            setenv("WINE_PS5_DESKTOP", "1920x1080", 1) ||
             setenv("PW_SEPARATE_PROCESS", "1", 1) ||   /* D.4: programs can tell they run in the separate process */   /* the title's desktop size: win32u resizes the shared desktop window to it */
             setenv("WINE_PS4_NTDLL_DIR", "/data/wine/lib/wine/x86_64-unix", 1) ||
             setenv("WINE_PS4_NLS_DIR", "/data/wine/share/wine/nls", 1) ||

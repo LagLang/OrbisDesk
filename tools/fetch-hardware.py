@@ -62,7 +62,7 @@ matches=has_result and (produced.startswith(prefix.encode()) if prefix else prod
 # explorer (W027) has no result file and runs until the app is closed: it is judged by
 # presenting desktop frames without a crash record, never as passed.
 if manifest.get('runs_until_closed'):
-    # any frame Wine presents after the launcher hands over (W028 uses a 1280x720 desktop)
+    # any frame Wine presents after the launcher hands over (W028 used a 1280x720 desktop)
     handed=log.find(args.build+' calling_wine_boot_main')
     desktop=handed>=0 and re.search(r'^PWBOOT frame_presented ',log[handed:],re.M)
     status='presented' if desktop and not re.search(args.build+r' crash ',log) else 'crashed' if markers else 'no-log'

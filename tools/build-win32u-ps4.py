@@ -2732,8 +2732,8 @@ revise('dlls/win32u/sysparams.c','''static DEVMODEW *get_virtual_modes( const DE
     UINT depths[] = {8, 16, initial->dmBitsPerPel}, freqs[] = {60, -1}, sizes_count, i, j, f, count = 0;''','''static DEVMODEW *get_virtual_modes( const DEVMODEW *initial, const DEVMODEW *physical_maximum,
                                     const DEVMODEW *host_modes, UINT host_modes_count, UINT32 *modes_count )
 {
-    /* OrbisDesk W265: modes up to 1920x1080 above a smaller desktop (1280x720); the physical mode stays the
-     * desktop's, ps5drv shows a full-screen window of the mode set scaled to the output (W248) */
+    /* OrbisDesk W265: keep the game mode list through 1920x1080; the native desktop and physical mode are 1920x1080.
+     * ps5drv displays full-screen windows at the mode set, scaling only when dimensions differ (W248). */
     DEVMODEW pw_maximum = *physical_maximum;
     const DEVMODEW *maximum = &pw_maximum;
     UINT depths[] = {8, 16, initial->dmBitsPerPel}, freqs[] = {60, -1}, sizes_count, i, j, f, count = 0;''',

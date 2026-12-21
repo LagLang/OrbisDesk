@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* The Steam client's drawing (docs/STEAM_BIG_PICTURE.md): a CPU canvas for Big Picture's frames.
- * Coordinates are design units of a 1920x1080 screen, scaled to the canvas (1280x720 inside OrbisDesk's
- * title, 1920x1080 for the standalone title). Colors are 0xAARRGGBB; alpha below 0xff blends.
+ * Coordinates are design units of a 1920x1080 screen, scaled to the canvas (1920x1080 inside OrbisDesk
+ * and for the standalone title). Colors are 0xAARRGGBB; alpha below 0xff blends.
  * Text is Tahoma (Wine's own, stb_truetype) when sd_fonts_load found it; otherwise native/hw_text.h's
  * 5x7 capitals, scaled, so the standalone title still shows every page. Not thread-safe: one canvas is
  * drawn at a time (steam_ui.c serializes them). */

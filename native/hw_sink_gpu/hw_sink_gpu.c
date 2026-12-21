@@ -3,7 +3,7 @@
  *
  * platform/ps4/pw_wine_sink_ps4.c copies every desktop frame into a VideoOut buffer on the
  * CPU (scale, opaque alpha, pointer). Here RADV (linked in the hardware ELF) does it:
- * - the two 1280x720 VideoOut buffers are linear Vulkan images in device-local host-visible
+ * - the two 1920x1080 VideoOut buffers are linear Vulkan images in device-local host-visible
  *   memory at 2 MiB aligned addresses, registered with sceVideoOutRegisterBuffers as the G001
  *   probe did (native/vk_probe/main.c);
  * - each frame is one full-screen triangle (shaders in this folder) into the buffer to show;
@@ -45,7 +45,7 @@ struct layer {const uint32_t *pixels;int left,top,right,bottom;unsigned stride,f
 enum {LAYER_EXTERNAL=1,LAYER_RGBA=2};   /* as in screen.frag */
 
 enum {FORMAT_A8R8G8B8_SRGB=(int)0x80000000,TILING_LINEAR=1,BUFFERS=2,MAX_LAYERS=65};
-/* pool: 96 MiB, about 26 desktops of 1280x720; blocks start at 256 byte boundaries */
+/* pool: 96 MiB, about 12 desktops of 1920x1080; blocks start at 256 byte boundaries */
 enum {POOL_BYTES=96<<20,POOL_ALIGN=256,POOL_BLOCKS=512};
 static const VkFormat out_format=VK_FORMAT_R8G8B8A8_UNORM;
 static VkPhysicalDevice gpu;
@@ -432,11 +432,9 @@ commands:;
     return 0;
 }
 
-/* #354: in PS4 Pro (Neo) mode VideoOut flips only buffers of the output's size: on the Pro (06.53 probe, run-0109)
- * the output was 1920x1080, and the flip of a 1280x720 buffer failed with 0x8029001C in every pixel format while
- * 1920x1080 ones flipped. There the desktop's two 1280x720 buffers stay as they are (the compositor and the sink's
- * CPU drawing use them) but are not registered: pw_sink_gpu_scanout scales the one about to be shown into a
- * registered buffer of the output's size. On a base PS4, and on a Pro outside Neo mode, nothing changes. */
+/* #354: in PS4 Pro (Neo) mode VideoOut flips only buffers of the output's size. The compositor draws into the
+ * 1920x1080 output buffers; when Neo reports another output size, pw_sink_gpu_scanout scales into a registered
+ * buffer of that size. The desktop source is at its Wine-selected size (normally 1920x1080). */
 static VkImage out_images[BUFFERS],scan_images[BUFFERS];
 static unsigned scan_width,scan_height;
 static void *out_addresses[BUFFERS];
@@ -475,7 +473,7 @@ static int linear_image(unsigned width,unsigned height,VkImageUsageFlags usage,V
 static int blit(VkImage src,unsigned sw,unsigned sh,VkImage dst,unsigned dw,unsigned dh);
 int pw_sink_gpu_scanout(unsigned buffer);
 
-/* #354, Neo mode: VideoOut flips only buffers of the output's size, so the finished 720p frame is blitted into
+/* #354, Neo mode: VideoOut flips only buffers of the output's size, so the finished output frame is blitted into
  * output-size scan buffers. 06.97: the output size is read again when a flip is refused (pw_sink_gpu_output_changed),
  * and a 2160p output whose buffers VideoOut refuses gets them as 1920x1080. */
 static int neo,video_handle=-1;
@@ -609,7 +607,7 @@ int pw_sink_gpu_output_changed(void)
 unsigned pw_sink_gpu_flip_base(void);
 unsigned pw_sink_gpu_flip_base(void) {return flip_base;}
 
-/* #354: before the flip, in Neo mode: buffer (the finished 1280x720 frame, CPU drawing included) scaled into
+/* #354: before the flip, in Neo mode: buffer (the finished output frame, CPU drawing included) scaled into
  * its registered buffer of the output's size; waits for the GPU. 0 when there is nothing to do. */
 int pw_sink_gpu_scanout(unsigned buffer);
 /* src (sw x sh) scaled into the top left dw x dh of dst; waits until the GPU is done */
